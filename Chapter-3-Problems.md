@@ -1,5 +1,5 @@
-### [3.2 Rendezvous](Rendezvous)
-### [3.3 Mutex](Mutex)
+### [3.2 Rendezvous](#Rendezvous)
+### [3.3 Mutex](#Mutex)
 
 # Rendezvous
 
