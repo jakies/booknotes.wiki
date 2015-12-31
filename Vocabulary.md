@@ -14,3 +14,4 @@
 ***Symmetry*** &mdash; A situation where one code solution covers multiple problems, esp. states in a concurrent system.  
 ***Synchronization Constraints*** &mdash; Requirements specifying the ordering of events in a system.  
 ***Turnstile*** &mdash; A common pattern with [Semaphores](../Definitions#Semaphore) that allow only one thread to run a particular section at once.  
+***Two-phase Barrier*** &mdash; A group of concurrent threads with two levels of *turnstiles*.  
