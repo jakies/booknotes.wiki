@@ -1,19 +1,7 @@
-#Definitions
-###Semaphore
-A Semaphore object allows custom execution order between concurrent threads.
+### [3.2 Rendezvous](Rendezvous)
+### [3.3 Mutex](Mutex)
 
-Its implementation has a `private int counter 0`, a `public int signal()` which increments then returns `counter`, and a `private int wait()` which decrements then returns `counter`.
-
-Below is a table describing behavior of a pool of threads using one Semaphore instance. `this` refers to the thread calling the method, while `n` refers the the value returned by the method (after the value change).
-
-||`n < 0`|`n >= 0`|
-|:--|:--|:--|
-|`signal()`|`this` continues<br>`1` wakes<br>`n` wait|`this` continues<br>`0` wait|
-|`wait()`|`this` waits<br>`n` wait|`this` continues<br>`0` wait|
-
-*continues* is to stay running, *wait* is to go from running to paused, *wakes* is to go from paused to running, and *wait* is to stay paused.
-
-### 3.2 Rendevous
+# Rendezvous
 
 > Given two concurrent threads `A` and `B`, ensure `a1` executes before `b2` and `b1` executes before `a2`.
 > ```
@@ -26,7 +14,7 @@ Below is a table describing behavior of a pool of threads using one Semaphore in
 > statement b2
 > ```
     
-The solution is to use Semaphores for each thread, signaling the self's semaphore first and then waiting on the buddy's semaphore.
+The solution is to use [Semaphores](../Definitions#Semaphores) for each thread, signaling the self's semaphore first and then waiting on the buddy's semaphore.
 
 ```
 // Thread A
@@ -44,7 +32,7 @@ statement b2
 
 If one thread waits for the other before signaling, it might take one more thread switch than if they both signal first. Waiting first in both situations creates a **deadlock**.
 
-### 3.3 Mutex
+# Mutex
 
 > Given two threads `A` and `B`, ensure their operations are atomic.
 > ```
@@ -68,7 +56,7 @@ temp = count
 count = temp + 1
 ```
 
-Atomic operations require threads fully execute all of their statements before others that share local data continue running. A simple solution would be to force one thread to complete before another starts, in this case `A` before `B`.
+Atomic operations require threads fully execute all of their statements before others that share local data continue running. A simple solution using [Semaphores](../Definitions#Semaphores) would be to force one thread to complete before another starts, in this case `A` before `B`.
 ```
 // Thread A
 count = count + 1
